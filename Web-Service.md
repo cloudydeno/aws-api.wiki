@@ -31,15 +31,29 @@ specify it in the URL:
 import { SQS } from "https://aws-api.deno.dev/v0.1/sdk@v2.896.0/sqs.ts";
 ```
 
+Some services (for example RDS) have multiple SDK definitions, identified by ISO date strings.
+These can be specified as well if you need it.
+When not specified, the most recent definitions are used by default.
+
+```typescript
+// specific revision and 'API Version' of Simple Queue Service API
+import { SQS } from "https://aws-api.deno.dev/v0.1/sdk@v2.896.0/sqs@2012-11-05.ts";
+```
+
 ## Codegen Revisions
 
 When an aws-sdk-js version is not specified in the URL, a fixed version is used
 based on the codegen revision (the first part of the path).
 The below table shows the default API definition versions:
 
-| Revision | date added | /x/aws_api | aws-sdk-js | codegen version |
-|----------|------------|------------|------------|-----------------|
-| v0.1     | 2021-05-01 | v0.4.0     | v2.895.0   | git main        |
+| Revision | date added | `/x/aws_api` | `/std` | `aws-sdk-js` | codegen  |
+|----------|------------|--------------|--------|--------------|----------|
+| v0.1     | 2021-05-01 | v0.4.0       | 0.95.0 | v2.895.0     | git main |
+
+Most revisions will likely be little more than version bumps.
+However, at some point the codegen may be changed to produce notably different interfaces,
+at which point a snapshot of the latest previous codegen will be made
+in order to continue serving requests for previous revisions.
 
 In any case, the API definitions will be fetched from Github
 and stored in a long-term cache when they are first requested.
