@@ -46,9 +46,10 @@ When an aws-sdk-js version is not specified in the URL, a fixed version is used
 based on the codegen revision (the first part of the path).
 The below table shows the default API definition versions:
 
-| Revision | date added | `/x/aws_api` | `/std` | `aws-sdk-js` | codegen  |
-|----------|------------|--------------|--------|--------------|----------|
-| v0.1     | 2021-05-01 | v0.4.0       | 0.95.0 | v2.895.0     | git main |
+| Revision | Default | date added | `/x/aws_api` | `/std`  | `aws-sdk-js` | codegen  |
+|----------|---------|------------|--------------|---------|--------------|----------|
+| **v0.1** | Yes     | 2021-05-01 | v0.4.0       | 0.95.0  | v2.895.0     | git main |
+| v0.2     |         | Pending    | v0.5.0       | 0.105.0 | v2.971.0     | git main |
 
 Most revisions will likely be little more than version bumps.
 However, at some point the codegen may be changed to produce notably different interfaces,
