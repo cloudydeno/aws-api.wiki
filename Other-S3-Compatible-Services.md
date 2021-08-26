@@ -16,6 +16,10 @@ import { S3 } from "https://deno.land/x/aws_api/services/s3/mod.ts";
 
 Below are a few vendors and some example code for each.
 
+**NOTE:** Only the endpoints have been confirmed for many of these!
+If you have success with one, or if you have errors,
+please report either way so documentation can be updated.
+
 ## Digital Ocean's "Spaces"
 
 The regions look like `nyc3`, `sfo2`, `fra1`, etc.
@@ -26,6 +30,8 @@ const api = new ApiFactory({
 }).makeNew(S3);
 ```
 
+Functionality: ❓ Untested
+
 ## Linode's "Objects"
 
 The regions are similar to AWS's: `ap-south-1`, `eu-central-1`, `us-east-1`, etc.
@@ -35,6 +41,8 @@ const api = new ApiFactory({
   endpointResolver: new S3CompatibleEndpointResolver('linodeobjects.com'),
 }).makeNew(S3);
 ```
+
+Functionality: ❓ Untested
 
 ## Vultr's "Objects"
 
@@ -47,6 +55,8 @@ const api = new ApiFactory({
 }).makeNew(S3);
 ```
 
+Functionality: ✔️ Tested
+
 ## Backblaze's "B2"
 
 Backblaze has a different URL structure which isn't accounted for by the S3 resolver.
@@ -58,4 +68,5 @@ const api = new ApiFactory({
 }).makeNew(S3);
 ```
 
+Functionality: ❓ Untested
 
