@@ -14,12 +14,12 @@ The most basic form of an import is as so:
 
 ```typescript
 // for Simple Queue Service
-import { SQS } from "https://aws-api.deno.dev/v0.1/services/sqs.ts";
+import { SQS } from "https://aws-api.deno.dev/v0.2/services/sqs.ts";
 // for Simple Storage Service
-import { S3 } from "https://aws-api.deno.dev/v0.1/services/s3.ts";
+import { S3 } from "https://aws-api.deno.dev/v0.2/services/s3.ts";
 ```
 
-Consult the [web service directory](https://aws-api.deno.dev/v0.1/services/)
+Consult the [web service directory](https://aws-api.deno.dev/v0.2/services/)
 for a full list of the available APIs and their filenames.
 
 To use API definitions from a specific
@@ -28,7 +28,7 @@ specify it in the URL:
 
 ```typescript
 // specific revision of Simple Queue Service API
-import { SQS } from "https://aws-api.deno.dev/v0.1/sdk@v2.896.0/sqs.ts";
+import { SQS } from "https://aws-api.deno.dev/v0.2/sdk@v2.900.0/sqs.ts";
 ```
 
 Some services (for example RDS) have multiple SDK definitions, identified by ISO date strings.
@@ -37,19 +37,19 @@ When not specified, the most recent definitions are used by default.
 
 ```typescript
 // specific revision and 'API Version' of Simple Queue Service API
-import { SQS } from "https://aws-api.deno.dev/v0.1/sdk@v2.896.0/sqs@2012-11-05.ts";
+import { SQS } from "https://aws-api.deno.dev/v0.2/sdk@v2.900.0/sqs@2012-11-05.ts";
 ```
 
 ## Codegen Revisions
 
-When an aws-sdk-js version is not specified in the URL, a fixed version is used
+When an `aws-sdk-js` version is not specified in the URL, a fixed version is used
 based on the codegen revision (the first part of the path).
 The below table shows the default API definition versions:
 
 | Revision | Default | date added | `/x/aws_api` | `/std`  | `aws-sdk-js` | codegen  |
 |----------|---------|------------|--------------|---------|--------------|----------|
-| **v0.1** | Yes     | 2021-05-01 | v0.4.0       | 0.95.0  | v2.895.0     | git main |
-| v0.2     |         | Pending    | v0.5.0       | 0.105.0 | v2.971.0     | git main |
+| v0.1     |         | 2021-05-01 | v0.4.0       | 0.95.0  | v2.895.0     | git main |
+| **v0.2** | Yes     | 2021-08-31 | v0.5.0       | 0.105.0 | v2.971.0     | git main |
 
 Most revisions will likely be little more than version bumps.
 However, at some point the codegen may be changed to produce notably different interfaces,
