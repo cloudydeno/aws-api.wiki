@@ -46,10 +46,11 @@ When an `aws-sdk-js` version is not specified in the URL, a fixed version is use
 based on the codegen revision (the first part of the path).
 The below table shows the default API definition versions:
 
-| Revision | Default | date added | `/x/aws_api` | `/std`  | `aws-sdk-js` | codegen  |
-|----------|---------|------------|--------------|---------|--------------|----------|
-| v0.1     |         | 2021-05-01 | v0.4.0       | 0.95.0  | v2.895.0     | git main |
-| **v0.2** | Yes     | 2021-08-31 | v0.5.0       | 0.105.0 | v2.971.0     | git main |
+| Revision | Status   | date added | `/x/aws_api` | `/std`  | `aws-sdk-js` | codegen  |
+|----------|----------|------------|--------------|---------|--------------|----------|
+| v0.1     | Legacy   | 2021-05-01 | v0.4.0       | 0.95.0  | v2.895.0     | git main |
+| **v0.2** | Default  | 2021-08-31 | v0.5.0       | 0.105.0 | v2.971.0     | git main |
+| v0.3     | Unstable | 2021-12-xx | v0.5.0       | 0.115.0 | v2.971.0     | git main |
 
 Most revisions will likely be little more than version bumps.
 However, at some point the codegen may be changed to produce notably different interfaces,
@@ -66,15 +67,15 @@ Use `?` query parameters to customize your generation experience.
 
 * `?docs=<none/short/full>` configure doc-comments.
   * `none` for the smallest bundle, no comments are included.
-    Useful if you already know the AWS service[s] you are using.
+    Handy if you already know the AWS service[s] you are using.
   * `short` for the first 'line' of documentation text.
-    This isn't always the most useful, but is still relatively cheap to add.
+    This is pretty cheap to include, it doesn't include too much detail.
   * `full` includes every word that AWS puts into the API definitions.
     It's not unusual to see multiple paragraphs written for a single API operation.
     Useful if you want to have as much information as possible available in-editor.
 * `?actions=GetObject,PutObject` sets up a passlist of specific API actions to include.
   The list is comma-seperated and also supports basic globbing such as `Describe*`.
-  Useful for large API surfaces like EC2 or S3, or in general when typecheck time
+  Recommended for large API surfaces like EC2 or S3, or in general when typecheck time
   seems too long after importing a few API modules.
 
 ## Tips
