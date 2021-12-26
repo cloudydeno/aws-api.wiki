@@ -85,4 +85,4 @@ Use `?` query parameters to customize your generation experience.
 
 * When viewing modules in Deno's Docs service, include `%3Fdocs=full` in the URL
   to request full doc-text from the generation service.
-  For example: [SQS API Documentation](https://doc.deno.land/https/aws-api.deno.dev/v0.1/services/sqs.ts%3Fdocs=full)
+  For example: [SQS API Documentation](https://doc.deno.land/https://aws-api.deno.dev/latest/services/sqs.ts%3Fdocs=full/~/SQS)
