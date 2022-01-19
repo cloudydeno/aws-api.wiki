@@ -49,8 +49,8 @@ The below table shows the default API definition versions:
 | Revision | Status   | date added | `/x/aws_api` | `/std`  | `aws-sdk-js` | codegen  |
 |----------|----------|------------|--------------|---------|--------------|----------|
 | v0.1     | Legacy   | 2021-05-01 | v0.4.0       | 0.95.0  | v2.895.0     | git main |
-| **v0.2** | Default  | 2021-08-31 | v0.5.0       | 0.105.0 | v2.971.0     | git main |
-| v0.3     | Unstable | 2021-12-xx | v0.5.0       | 0.115.0 | v2.971.0     | git main |
+| v0.2     | Stable   | 2021-08-31 | v0.5.0       | 0.105.0 | v2.971.0     | git main |
+| **v0.3** | Default  | 2021-01-19 | v0.6.0       | 0.120.0 | v2.1060.0    | git main |
 
 Most revisions will likely be little more than version bumps.
 However, at some point the codegen may be changed to produce notably different interfaces,
