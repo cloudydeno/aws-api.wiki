@@ -70,7 +70,7 @@ const api = new ApiFactory({
 
 Functionality: ❓ Untested
 
-## Cloudflare "R2" Beta
+## Cloudflare's "R2" Beta
 
 As of writing, R2 requires path-style routing, otherwise a 500 is returned.
 The buckets are also scoped to a per-account namespace
