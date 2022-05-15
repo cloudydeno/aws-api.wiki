@@ -100,7 +100,9 @@ const api = new ApiFactory({
 }).makeNew(S3);
 ```
 
-Functionality: ❓ Untested
+Functionality:
+* ✔️ Basic operations work
+* ❗ Requires `/x/aws_api@v0.7.0` or later.
 
 ## Cloudflare's "R2" Beta
 
