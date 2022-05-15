@@ -70,3 +70,20 @@ const api = new ApiFactory({
 
 Functionality: ❓ Untested
 
+## Cloudflare "R2" Beta
+
+As of writing, R2 requires path-style routing, otherwise a 500 is returned.
+The buckets are also scoped to a per-account namespace
+and there is no choice of regions.
+This is a good fit for `fixedEndpoint`:
+
+```typescript
+const api = new ApiFactory({
+  fixedEndpoint: `https://${Deno.env.get('R2_ACCOUNT')}.r2.cloudflarestorage.com`,
+  region: 'auto', // cloudflare r2 only has one region
+}).makeNew(S3);
+```
+
+Functionality:
+* ✔️ Basic operations work
+* ❓ R2 itself is still in beta
