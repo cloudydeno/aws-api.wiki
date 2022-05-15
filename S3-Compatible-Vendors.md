@@ -14,6 +14,37 @@ import {
 import { S3 } from "https://deno.land/x/aws_api/services/s3/mod.ts";
 ```
 
+# Configuration & Credentials
+
+Note that `/x/aws_api` will continue to look at `AWS_*` environment variables
+for credentials and region configuration.
+So you'll still use `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`.
+
+If you want to change the environment variable names, provide your own credential structure:
+
+```typescript
+export const doApi = new ApiFactory({
+  endpointResolver: new S3CompatibleEndpointResolver('digitaloceanspaces.com'),
+  credentials: {
+    awsAccessKeyId: Deno.env.get("DO_ACCESS_KEY_ID")!,
+    awsSecretKey: Deno.env.get("DO_SECRET_ACCESS_KEY")!,
+  },
+  region: Deno.env.get("DO_REGION"),
+}).makeNew(S3);
+```
+
+Alternatively, create an `EnvironmentCredentials` instance:
+
+```typescript
+export const doApi = new ApiFactory({
+  endpointResolver: new S3CompatibleEndpointResolver('digitaloceanspaces.com'),
+  credentialProvider: new EnvironmentCredentials('DO'),
+  region: Deno.env.get("DO_REGION"),
+}).makeNew(S3);
+```
+
+# Known Providers
+
 Below are a few vendors and some example code for each.
 
 **NOTE:** Only the endpoints have been confirmed for many of these!
@@ -65,6 +96,7 @@ So for now used `fixedEndpoint`:
 ```typescript
 const api = new ApiFactory({
   fixedEndpoint: "https://s3.us-west-001.backblazeb2.com",
+  region: "us-west-001",
 }).makeNew(S3);
 ```
 
